@@ -1,34 +1,9 @@
 /**
- * Nothing a test file started outlives its jsdom.
- *
- * WORK LEFT BEHIND FAILS THE RUN WITH EVERY TEST PASSED. Once vitest has torn jsdom down, React's next
- * update reads `window.event` and throws `ReferenceError: window is not defined`, and vitest fails the
- * run over an uncaught error. Who wins depends on the order and the machine's load, so it lands on
- * somebody else's change, one run in many. There are three ways there:
- *
- *   - A commit outside `act`: React queues its passive flush on a `setImmediate` it captured when it
- *     loaded, which nothing can cancel. A `stop()` that unmounts outside `act` is enough.
- *   - A `.focus()`: jsdom queues a `selectionchange` on `setImmediate`, and React's listener answers it.
- *   - A library's `setTimeout` that no unmount clears: Sonner calls `setState` 200 ms after a toast's
- *     action is pressed, and TanStack Query sends its notifications on a `setTimeout(0)`.
- *
- * WHY HERE AND NOT `act` AROUND EACH OF THEM. That holds until the next test file forgets.
- *
- * WHY A SENTINEL ROOT AND NOT SOME NUMBER OF `setImmediate` ROUNDS. The scheduler runs its queue in order
- * of expiry and hands back after 5 ms, so the rounds it needs depend on the machine. A render and its
- * passive flush queued now expire after everything already queued, so the sentinel's effect running
- * means all of that has run.
- *
- * WHY CANCEL THE TIMERS AND NOT WAIT THEM OUT. Sonner's timer is private and its 200 ms is an internal
- * number, so a wait would be a guess that a dependency update can quietly make wrong, and a timer of a
- * minute would hold the file for a minute. Nothing can assert on a timer's work once the file is over.
- *
- * THIS MODULE LOADS BEFORE REACT. The scheduler also captures `setTimeout` when it loads, so whichever
- * setup file imports this does so on its first line.
- *
- * WHY A COPY IN EACH PACKAGE. `design/` and `flywheel/` are exported on their own and must build alone,
- * so neither can import a shared helper, and the rest have no test-support package to share one from.
- * The copies outside `flywheel/` are held byte-identical by `scripts/check-vitest-policy.sh`.
+ * Nothing a test file started outlives its jsdom: work left behind makes vitest fail the run with every
+ * test passed (React reads `window.event` after teardown). Sources: a commit outside `act`, a `.focus()`,
+ * and a library `setTimeout` no unmount clears. Timers are cancelled, not waited out, because a
+ * library's delay is private. Load this before React, which captures `setTimeout`. Each package keeps
+ * a copy (`design/` builds alone); `scripts/check-vitest-policy.sh` holds them identical.
  */
 import { afterAll, vi } from "vitest";
 
