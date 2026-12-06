@@ -60,6 +60,17 @@ export {
   type ConfirmDestructiveProps,
 } from "./components/confirm-destructive.js";
 export { Tip, TruncateTip } from "./components/tip.js";
+export {
+  CommandPalette,
+  isPaletteShortcut,
+  matchWords,
+  useCommandPaletteShortcut,
+} from "./components/command-palette.js";
+export type {
+  CommandPaletteGroup,
+  CommandPaletteItem,
+  CommandPaletteProps,
+} from "./components/command-palette.js";
 export { RelativeTime, type RelativeTimeProps } from "./components/relative-time.js";
 export {
   MISSING,

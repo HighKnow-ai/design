@@ -3,6 +3,10 @@
 HighKnow's design system: the base tokens, the fonts and the React components every HighKnow
 surface is built from. Tailwind CSS 4 and React 19. MIT.
 
+## Reference
+
+The gallery at <https://highknow.ai/design> draws every primitive in light and dark. It is the reference.
+
 ## Use
 
 ```css
@@ -37,6 +41,12 @@ short), motion is calm (pages and rows appear at once; only a state the person c
 `base.css` carries that rule), and every time goes through `RelativeTime` or `formatRelativeTime`
 (`Intl.RelativeTimeFormat`) and `formatAbsoluteTime`, with the person's locale.
 
+**⌘K (Ctrl+K) opens the command palette** on every surface, and a surface adds nothing else to
+that key. `CommandPalette` takes the surface's sources as groups (its pages, its search, its own
+work), and search is one source, not a second binding. Arrows move, Enter runs, Escape closes and
+focus returns. It is an accelerator: every entry also has a visible control. Tenure mounts it in
+`AppShell`, so the web and the desktop window share it.
+
 ## What is here
 
 | Entry | Holds |
@@ -45,7 +55,7 @@ short), motion is calm (pages and rows appear at once; only a state the person c
 | `base.css` | The base layer, the disclosure motion and the reduced-motion rules |
 | `fonts.css` | The three Fontsource faces |
 | `tokens.json` | The tokens, for a consumer that is not Tailwind |
-| `.` | 38 shadcn/ui primitives, the composites (`ReadError`, `Delayed`, `EmptyState`, `ConfirmDestructive`, `Tip`, `RelativeTime`, `Toaster` and `notify`, `createIconSet`, `Wordmark`, `LanguageSwitcher`, `ConsentBanner` and `CookieSettings`) and the app frame (`SidebarFrame`, `NavGroup`, `NavItem`, `TopBar`, `PageBody`) |
+| `.` | 38 shadcn/ui primitives, the composites (`ReadError`, `Delayed`, `EmptyState`, `ConfirmDestructive`, `Tip`, `RelativeTime`, `Toaster` and `notify`, `createIconSet`, `Wordmark`, `LanguageSwitcher`, `ConsentBanner`, `CookieSettings` and `CommandPalette`) and the app frame (`SidebarFrame`, `NavGroup`, `NavItem`, `TopBar`, `PageBody`) |
 | `./marketing` | `SiteHeader`, `SiteFooter`, `Section`, `Hero`, `HeroIndex`, `FeatureGrid`, `CallToAction` |
 | `./components/*` | One primitive by file, as shadcn names it |
 

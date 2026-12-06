@@ -16,6 +16,8 @@ workspace. A release is the tag `design-vX.Y.Z` on the commit that carries its e
 #### Additions
 
 - `NavItem` takes `trailing`, a mark after the label inside the link.
+- `CommandPalette`, `useCommandPaletteShortcut`, `isPaletteShortcut` and `matchWords`: the one
+  ⌘K (Ctrl+K) command palette. A surface passes its groups of entries and every word as props.
 
 #### Changes
 

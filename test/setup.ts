@@ -27,6 +27,11 @@ if (typeof Element.prototype.setPointerCapture !== "function") {
   Element.prototype.hasPointerCapture = () => false;
 }
 
+// cmdk scrolls the selected item into view; jsdom has no layout to scroll.
+if (typeof Element.prototype.scrollIntoView !== "function") {
+  Element.prototype.scrollIntoView = () => {};
+}
+
 // Sonner reads the system scheme, and nothing else here needs a real query: every query is false.
 if (typeof window.matchMedia !== "function") {
   Object.defineProperty(window, "matchMedia", {
