@@ -2,6 +2,7 @@
  * The shared composites, each through its public props. Every visible word in these
  * tests is passed in: the package carries no product copy.
  */
+import { useRef, useState } from "react";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Inbox, Trash2 } from "lucide-react";
@@ -74,6 +75,45 @@ describe("ConfirmDestructive", () => {
     await userEvent.click(screen.getByRole("button", { name: "Drop the Story" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("The worktree is locked.");
     expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+  });
+});
+
+describe("ConfirmDestructive with a typed confirmation", () => {
+  it("keeps the action disabled until the caller allows it, and focuses what the caller chooses", async () => {
+    const onConfirm = vi.fn();
+    function Typed() {
+      const [typed, setTyped] = useState("");
+      const input = useRef<HTMLInputElement>(null);
+      return (
+        <ConfirmDestructive
+          trigger={<Button variant="destructive">Erase</Button>}
+          title="Erase Ada?"
+          description="This cannot be undone."
+          confirmLabel="Erase the person"
+          cancelLabel="Keep"
+          confirmDisabled={typed !== "ERASE"}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            input.current?.focus();
+          }}
+          onConfirm={onConfirm}
+        >
+          <input
+            aria-label="Type ERASE"
+            ref={input}
+            value={typed}
+            onChange={(e) => setTyped(e.target.value)}
+          />
+        </ConfirmDestructive>
+      );
+    }
+    render(<Typed />);
+    await userEvent.click(screen.getByRole("button", { name: "Erase" }));
+    expect(screen.getByLabelText("Type ERASE")).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Erase the person" })).toBeDisabled();
+    await userEvent.type(screen.getByLabelText("Type ERASE"), "ERASE");
+    await userEvent.click(screen.getByRole("button", { name: "Erase the person" }));
+    expect(onConfirm).toHaveBeenCalledOnce();
   });
 });
 

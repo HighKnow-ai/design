@@ -23,6 +23,10 @@ export interface ConfirmDestructiveProps {
   readonly failureLabel?: string | undefined;
   readonly icon?: ReactNode;
   readonly onConfirm: () => unknown;
+  /** Holds the action back until the caller's own condition is met, as a typed word does. */
+  readonly confirmDisabled?: boolean | undefined;
+  /** Chooses what takes focus when the dialog opens; the default is the first control. */
+  readonly onOpenAutoFocus?: ((event: Event) => void) | undefined;
   readonly children?: ReactNode;
 }
 
@@ -37,6 +41,8 @@ export function ConfirmDestructive({
   failureLabel,
   icon,
   onConfirm,
+  confirmDisabled = false,
+  onOpenAutoFocus,
   children,
 }: ConfirmDestructiveProps) {
   const [openState, setOpenState] = useState(false);
@@ -85,7 +91,10 @@ export function ConfirmDestructive({
       {trigger ? <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger> : null}
       {/* The content's own `data-[size=default]:sm:max-w-sm` outranks a bare `sm:max-w-md`, so the
           width names the same variant; a long object name in the title wraps instead of widening. */}
-      <AlertDialogContent className="data-[size=default]:max-w-[calc(100%-2rem)] data-[size=default]:sm:max-w-md">
+      <AlertDialogContent
+        className="data-[size=default]:max-w-[calc(100%-2rem)] data-[size=default]:sm:max-w-md"
+        {...(onOpenAutoFocus ? { onOpenAutoFocus } : {})}
+      >
         <AlertDialogHeader>
           <AlertDialogTitle className="text-section font-semibold wrap-anywhere">
             {title}
@@ -100,7 +109,12 @@ export function ConfirmDestructive({
         ) : null}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{cancelLabel}</AlertDialogCancel>
-          <Button variant="destructive" loading={pending} onClick={() => void confirm()}>
+          <Button
+            variant="destructive"
+            loading={pending}
+            disabled={confirmDisabled}
+            onClick={() => void confirm()}
+          >
             {icon}
             {confirmLabel}
           </Button>

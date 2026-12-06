@@ -7,6 +7,12 @@
  * `body` floor below would paint the overlay's transparent window, and the reduced-motion block
  * rewrites every `transition*` utility, which the overlay decides for itself.
  *
+ * CALM MOTION, THE ONE RULE (owner decision of 2026-12-05, `DESIGN.md` § Motion). A page and its
+ * rows appear at once: no slide between pages, no staggered rows, no staged arrival. Motion
+ * answers a state change the person caused (an open, a close, a toast), on the durations in
+ * `theme.css`. The disclosure motion and the reduced-motion block below are that rule; a product
+ * adds no entrance of its own.
+ *
  * A page that wants a white page instead of the grey floor (the apex) sets its own
  * page colour on `body` after this import; the products keep the floor with cards on it.
  */

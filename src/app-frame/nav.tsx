@@ -54,6 +54,8 @@ export interface NavItemProps {
   readonly active?: boolean | undefined;
   readonly badge?: number | null | undefined;
   readonly badgeAnnouncement?: string | undefined;
+  /** After the label, inside the link: a mark that the row leaves the app. */
+  readonly trailing?: ReactNode;
   readonly onSelect?: (() => void) | undefined;
   readonly renderLink?: ((props: NavLinkProps) => ReactNode) | undefined;
 }
@@ -65,6 +67,7 @@ export function NavItem({
   active = false,
   badge,
   badgeAnnouncement,
+  trailing,
   onSelect,
   renderLink,
 }: NavItemProps) {
@@ -83,6 +86,7 @@ export function NavItem({
     <>
       {icon}
       <span>{label}</span>
+      {trailing}
       {/* THE SPACE IS A SIBLING TEXT NODE, NOT THE SPAN'S FIRST CHARACTER. A name computation that
           trims each child's text before joining inline children (dom-accessibility-api, which
           Testing Library uses, once jsdom 30 reports a span as `inline`) loses a leading space

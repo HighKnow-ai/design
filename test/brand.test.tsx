@@ -7,7 +7,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { AppIcon, LanguageSwitcher, Wordmark } from "../src/index.js";
+import { AppIcon, LanguageSwitcher, ProductLockup, ProductMark, Wordmark } from "../src/index.js";
 
 const LOCALES = [
   { value: "en", label: "EN" },
@@ -86,5 +86,52 @@ describe("AppIcon", () => {
     const html = renderToStaticMarkup(<AppIcon tile="macos" />);
     expect(html).toContain('xmlns="http://www.w3.org/2000/svg"');
     expect(html).toContain('width="824"');
+  });
+});
+
+describe("AppIcon of a product", () => {
+  it.each([
+    ["tenure", "hsl(170, 78%, 32%)"],
+    ["flywheel", "hsl(258, 62%, 56%)"],
+  ] as const)("paints %s's own tile", (product, colour) => {
+    const html = renderToStaticMarkup(<AppIcon tile="rounded" product={product} />);
+    expect(html).toContain(`fill="${colour}"`);
+    expect(html).not.toContain("#3c64dd");
+  });
+
+  it("keeps the bulb's blue tile by default", () => {
+    expect(renderToStaticMarkup(<AppIcon tile="rounded" />)).toContain("#3c64dd");
+  });
+});
+
+describe("ProductMark", () => {
+  it.each(["highknow", "tenure", "flywheel"] as const)(
+    "draws %s's tile and names it",
+    (product) => {
+      const html = renderToStaticMarkup(<ProductMark product={product} name="X" />);
+      expect(html).toContain(`data-product="${product}"`);
+      expect(html).toContain('role="img"');
+      expect(html).toContain('rx="200"');
+    },
+  );
+
+  it("is decorative without a name", () => {
+    expect(renderToStaticMarkup(<ProductMark product="tenure" />)).toContain('aria-hidden="true"');
+  });
+});
+
+describe("ProductLockup", () => {
+  it.each([
+    ["tenure", "Tenure"],
+    ["flywheel", "Flywheel"],
+    ["highknow", "HighKnow"],
+  ] as const)("shows %s's mark, its name and a visible endorsement", (product, name) => {
+    const html = renderToStaticMarkup(
+      <ProductLockup product={product} name={name} by="by HighKnow" />,
+    );
+    expect(html).toContain(`data-product="${product}"`);
+    expect(html).toContain(`>${name}</span>`);
+    expect(html).toContain(">by HighKnow</span>");
+    expect(html).not.toContain("sr-only");
   });
 });

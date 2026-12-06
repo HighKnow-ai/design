@@ -30,6 +30,13 @@ compiled components wherever the package is installed.
 surface that must never go dark never sets it. **A surface that floats over other windows** imports
 `theme.css` and `fonts.css` but never `base.css`, whose `body` floor would paint its window.
 
+## Rules every surface follows
+
+`DESIGN.md` (root) holds them: interface copy is plain and direct (second person, contractions,
+short), motion is calm (pages and rows appear at once; only a state the person caused moves, and
+`base.css` carries that rule), and every time goes through `RelativeTime` or `formatRelativeTime`
+(`Intl.RelativeTimeFormat`) and `formatAbsoluteTime`, with the person's locale.
+
 ## What is here
 
 | Entry | Holds |
@@ -38,7 +45,7 @@ surface that must never go dark never sets it. **A surface that floats over othe
 | `base.css` | The base layer, the disclosure motion and the reduced-motion rules |
 | `fonts.css` | The three Fontsource faces |
 | `tokens.json` | The tokens, for a consumer that is not Tailwind |
-| `.` | 38 shadcn/ui primitives, the composites (`ReadError`, `Delayed`, `EmptyState`, `ConfirmDestructive`, `Tip`, `RelativeTime`, `Toaster` and `notify`, `createIconSet`, `Wordmark`, `LanguageSwitcher`) and the app frame (`SidebarFrame`, `NavGroup`, `NavItem`, `TopBar`, `PageBody`) |
+| `.` | 38 shadcn/ui primitives, the composites (`ReadError`, `Delayed`, `EmptyState`, `ConfirmDestructive`, `Tip`, `RelativeTime`, `Toaster` and `notify`, `createIconSet`, `Wordmark`, `LanguageSwitcher`, `ConsentBanner` and `CookieSettings`) and the app frame (`SidebarFrame`, `NavGroup`, `NavItem`, `TopBar`, `PageBody`) |
 | `./marketing` | `SiteHeader`, `SiteFooter`, `Section`, `Hero`, `HeroIndex`, `FeatureGrid`, `CallToAction` |
 | `./components/*` | One primitive by file, as shadcn names it |
 

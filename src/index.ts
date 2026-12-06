@@ -81,8 +81,18 @@ export {
   type LanguageSwitcherProps,
 } from "./components/language-switcher.js";
 
+export {
+  ConsentBanner,
+  CookieSettings,
+  type ConsentBannerProps,
+  type CookieSettingsProps,
+} from "./components/consent-banner.js";
+
 export { BRAND_HEX, Wordmark, type WordmarkProps } from "./brand/wordmark.js";
 export { MarkGlyph, type MarkGlyphProps } from "./brand/mark-glyph.js";
+export { PRODUCT_COLOUR, type Product } from "./brand/product-art.js";
+export { ProductMark, type ProductMarkProps } from "./brand/product-mark.js";
+export { ProductLockup, type ProductLockupProps } from "./brand/product-lockup.js";
 export { AppIcon, type AppIconProps, type AppIconTile } from "./brand/app-icon.js";
 
 export { SidebarFrame, type SidebarFrameProps } from "./app-frame/sidebar-frame.js";

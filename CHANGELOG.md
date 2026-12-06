@@ -13,6 +13,22 @@ workspace. A release is the tag `design-vX.Y.Z` on the commit that carries its e
 
 ## Unreleased
 
+#### Additions
+
+- `NavItem` takes `trailing`, a mark after the label inside the link.
+
+#### Changes
+
+- `base.css` states the calm motion rule: pages and rows appear at once, and only a state change
+  the person caused moves. `DESIGN.md` and the README record the plain interface voice and the one
+  time format (`RelativeTime`, `formatRelativeTime`).
+
+#### Components
+
+- `ConfirmDestructive` takes `confirmDisabled`, which holds the action back until the caller's own
+  condition is met (a typed word), and `onOpenAutoFocus`, which chooses what takes focus when the
+  dialog opens. A dialog that needs neither is unchanged.
+
 ## 0.3.2 — 2026-11-26
 
 #### Fixes
