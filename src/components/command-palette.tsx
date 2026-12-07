@@ -66,8 +66,9 @@ export function isPaletteShortcut(event: KeyboardEvent): boolean {
 }
 
 /** The convention: ⌘K (Ctrl+K) opens the palette from anywhere in the window. */
-export function useCommandPaletteShortcut(onOpen: () => void): void {
+export function useCommandPaletteShortcut(onOpen: () => void, enabled = true): void {
   useEffect(() => {
+    if (!enabled) return undefined;
     const onKey = (event: KeyboardEvent) => {
       if (!isPaletteShortcut(event)) return;
       event.preventDefault();
@@ -75,7 +76,7 @@ export function useCommandPaletteShortcut(onOpen: () => void): void {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onOpen]);
+  }, [onOpen, enabled]);
 }
 
 /**

@@ -121,3 +121,13 @@ export {
   type PageBodyProps,
   type PageWidth,
 } from "./app-frame/page-body.js";
+export {
+  AppShell,
+  ShellPage,
+  type AppShellLabels,
+  type AppShellLinkProps,
+  type AppShellNavGroup,
+  type AppShellNavItem,
+  type AppShellProps,
+  type ShellPageProps,
+} from "./app-frame/app-shell.js";

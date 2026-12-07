@@ -15,6 +15,9 @@ workspace. A release is the tag `design-vX.Y.Z` on the commit that carries its e
 
 #### Additions
 
+- `AppShell` and `ShellPage`: the signed-in shell (sidebar, top bar, page body and the ⌘K palette),
+  moved from Tenure. A surface passes its nav groups (each row with its own icon), the brand and
+  every word as `labels`; a page names its title, count and actions with `ShellPage`.
 - `NavItem` takes `trailing`, a mark after the label inside the link.
 - `CommandPalette`, `useCommandPaletteShortcut`, `isPaletteShortcut` and `matchWords`: the one
   ⌘K (Ctrl+K) command palette. A surface passes its groups of entries and every word as props.
