@@ -116,6 +116,12 @@ export {
 } from "./app-frame/nav.js";
 export { TopBar, type TopBarProps } from "./app-frame/top-bar.js";
 export {
+  AccountMenu,
+  type AccountMenuGroup,
+  type AccountMenuItem,
+  type AccountMenuProps,
+} from "./app-frame/account-menu.js";
+export {
   PAGE_WIDTHS,
   PageBody,
   type PageBodyProps,

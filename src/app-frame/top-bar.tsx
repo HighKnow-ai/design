@@ -14,6 +14,13 @@ export interface TopBarProps {
   readonly className?: string | undefined;
 }
 
+/** Where the bar, not the window, has room for `leading` in the margin beside a title of that width. */
+const LEADING_IN_MARGIN: Record<PageWidth, string> = {
+  reading: "@min-[1024px]:absolute @min-[1024px]:left-4",
+  wide: "@min-[1264px]:absolute @min-[1264px]:left-4",
+  full: "",
+};
+
 export function TopBar({
   title,
   section,
@@ -28,11 +35,13 @@ export function TopBar({
     <header
       data-slot="top-bar"
       className={cn(
-        "sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 bg-background px-3 md:px-5",
+        "@container sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 bg-background px-3 md:px-5",
         className,
       )}
     >
-      {leading !== undefined ? <div className="-ml-1 xl:absolute xl:left-4">{leading}</div> : null}
+      {leading !== undefined ? (
+        <div className={cn("-ml-1", LEADING_IN_MARGIN[width])}>{leading}</div>
+      ) : null}
       <div className={cn("mx-auto flex h-9 w-full min-w-0 items-center gap-2", PAGE_WIDTHS[width])}>
         {showSection ? (
           <span className="truncate text-small text-muted-foreground">{section}</span>

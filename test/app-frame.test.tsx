@@ -96,6 +96,16 @@ describe("SidebarFrame, NavGroup and NavItem", () => {
 });
 
 describe("TopBar", () => {
+  it("keeps the leading button beside a full-width title, which leaves no margin for it", () => {
+    const { rerender } = render(
+      <TopBar title="Board" leading={<button>Menu</button>} width="full" />,
+    );
+    const holder = () => screen.getByRole("button", { name: "Menu" }).parentElement;
+    expect(holder()?.className).not.toContain("absolute");
+    rerender(<TopBar title="Board" leading={<button>Menu</button>} width="wide" />);
+    expect(holder()?.className).toContain("@min-[1264px]:absolute");
+  });
+
   it("names the page in an h1, with its count and its one action", () => {
     render(<Frame />);
     expect(screen.getByRole("heading", { level: 1, name: "Meetings" })).toBeInTheDocument();

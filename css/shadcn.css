@@ -114,6 +114,16 @@
   }
 }
 
+/* A shade at an edge with more behind it. The covers scroll with the content, so at an end they hide that edge's shade. */
+@utility scroll-shade {
+  --shade: color-mix(in oklab, var(--sidebar-foreground) 18%, transparent);
+  background:
+    linear-gradient(var(--sidebar) 50%, transparent) top / 100% 2rem no-repeat local,
+    linear-gradient(transparent, var(--sidebar) 50%) bottom / 100% 2rem no-repeat local,
+    linear-gradient(var(--shade), transparent) top / 100% 0.75rem no-repeat scroll,
+    linear-gradient(transparent, var(--shade)) bottom / 100% 0.75rem no-repeat scroll;
+}
+
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

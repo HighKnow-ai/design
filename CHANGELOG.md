@@ -19,6 +19,11 @@ workspace. A release is the tag `design-vX.Y.Z` on the commit that carries its e
   moved from Tenure. A surface passes its nav groups (each row with its own icon), the brand and
   every word as `labels`; a page names its title, count and actions with `ShellPage`.
 - `NavItem` takes `trailing`, a mark after the label inside the link.
+- `AccountMenu`: one row for `AppShell`'s `accountMenu` that opens the account's actions and, as a
+  group of its own, the product switcher.
+- The sidebar shades the edge of its navigation that has more rows behind it (`scroll-shade`).
+- `TopBar` puts `leading` in the margin only when the bar itself has room for it. In a narrow frame, or
+  beside a `wide` title, it covered the title's first letter.
 - `CommandPalette`, `useCommandPaletteShortcut`, `isPaletteShortcut` and `matchWords`: the one
   ⌘K (Ctrl+K) command palette. A surface passes its groups of entries and every word as props.
 
