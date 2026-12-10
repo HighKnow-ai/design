@@ -13,6 +13,15 @@ workspace. A release is the tag `design-vX.Y.Z` on the commit that carries its e
 
 ## Unreleased
 
+#### Additions
+
+- `CommandPaletteItem` takes `code`, a short key drawn before the label and searched like it.
+
+#### Fixes
+
+- `CommandPalette` tells its entries apart by group and `id`. Two entries with one label were
+  highlighted together, and Enter ran the first.
+
 ## 0.4.0 — 2026-12-10
 
 #### Additions

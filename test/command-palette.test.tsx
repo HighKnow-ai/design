@@ -126,3 +126,37 @@ describe("the shortcut", () => {
     expect(matchWords("Meetings", "xyz", ["find"])).toBe(0);
   });
 });
+
+describe("two entries with one label", () => {
+  const twins = (run: (id: string) => void): CommandPaletteGroup[] => [
+    {
+      id: "projects",
+      heading: "Projects",
+      items: [
+        { id: "first-checkout", label: "flywheel", code: "FLY", onSelect: () => run("first") },
+        { id: "second-checkout", label: "flywheel", code: "FW2", onSelect: () => run("second") },
+      ],
+    },
+  ];
+
+  it("are two rows: one is highlighted at a time, and Enter runs that one", async () => {
+    const user = userEvent.setup();
+    const run = vi.fn();
+    render(<Harness groups={twins(run)} />);
+    await user.keyboard("{Meta>}k{/Meta}");
+    expect(screen.getAllByRole("option", { selected: true })).toHaveLength(1);
+    await user.keyboard("{ArrowDown}{Enter}");
+    expect(run.mock.calls).toEqual([["second"]]);
+  });
+
+  it("are found by their code, and never by an id nobody sees", async () => {
+    const user = userEvent.setup();
+    render(<Harness groups={twins(vi.fn())} />);
+    await user.keyboard("{Meta>}k{/Meta}");
+    await user.keyboard("fw2");
+    expect(screen.getByRole("option").textContent).toBe("FW2flywheel");
+    await user.clear(screen.getByPlaceholderText("Find a place"));
+    await user.keyboard("checkout");
+    expect(screen.queryByRole("option")).toBeNull();
+  });
+});

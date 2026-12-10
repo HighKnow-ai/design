@@ -12,6 +12,8 @@ import {
 export interface CommandPaletteItem {
   readonly id: string;
   readonly label: string;
+  /** A short code before the label, such as an issue key. It is searched like the label. */
+  readonly code?: string | undefined;
   /** Words that find the item without being shown. */
   readonly keywords?: readonly string[] | undefined;
   readonly icon?: ReactNode;
@@ -53,6 +55,11 @@ function startsAWord(haystack: string, word: string): boolean {
     if (at === 0 || !/[\p{L}\p{N}]/u.test(haystack.charAt(at - 1))) return true;
   }
   return false;
+}
+
+/** An item's `value` is its identity, so only its words are searched. */
+function matchItem(_identity: string, search: string, words?: string[]): number {
+  return matchWords("", search, words);
 }
 
 /** ⌘K on macOS and Ctrl+K elsewhere; Alt and Shift never open it. */
@@ -114,7 +121,7 @@ export function CommandPalette({
       title={title}
       description={description}
       className="sm:max-w-xl"
-      filter={matchWords}
+      filter={matchItem}
     >
       <CommandInput placeholder={placeholder} aria-label={title} />
       <Results groups={groups} emptyLabel={emptyLabel} onOpenChange={onOpenChange} />
@@ -146,14 +153,19 @@ function Results({
               {group.items.map((item) => (
                 <CommandItem
                   key={item.id}
-                  value={item.label}
-                  keywords={item.keywords === undefined ? [] : [...item.keywords]}
+                  value={`${group.id}/${item.id}`}
+                  keywords={[item.code ?? "", item.label, ...(item.keywords ?? [])]}
                   onSelect={() => {
                     onOpenChange(false);
                     item.onSelect();
                   }}
                 >
                   {item.icon}
+                  {item.code === undefined ? null : (
+                    <span className="min-w-[6ch] shrink-0 font-mono text-small text-muted-foreground">
+                      {item.code}
+                    </span>
+                  )}
                   <span className="truncate">{item.label}</span>
                   {item.shortcut === undefined ? null : (
                     <CommandShortcut>{item.shortcut}</CommandShortcut>
