@@ -13,6 +13,8 @@ workspace. A release is the tag `design-vX.Y.Z` on the commit that carries its e
 
 ## Unreleased
 
+## 0.4.0 — 2026-12-10
+
 #### Additions
 
 - `AppShell` and `ShellPage`: the signed-in shell (sidebar, top bar, page body and the ⌘K palette),
