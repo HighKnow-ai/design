@@ -13,6 +13,8 @@ workspace. A release is the tag `design-vX.Y.Z` on the commit that carries its e
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-12
+
 #### Additions
 
 - `CommandPaletteItem` takes `code`, a short key drawn before the label and searched like it.
