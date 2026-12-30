@@ -90,14 +90,14 @@ describe("AppIcon", () => {
 });
 
 describe("AppIcon of a product", () => {
-  it.each([
-    ["tenure", "hsl(170, 78%, 32%)"],
-    ["flywheel", "hsl(258, 62%, 56%)"],
-  ] as const)("paints %s's own tile", (product, colour) => {
-    const html = renderToStaticMarkup(<AppIcon tile="rounded" product={product} />);
-    expect(html).toContain(`fill="${colour}"`);
-    expect(html).not.toContain("#3c64dd");
-  });
+  it.each([["flywheel", "hsl(258, 62%, 56%)"]] as const)(
+    "paints %s's own tile",
+    (product, colour) => {
+      const html = renderToStaticMarkup(<AppIcon tile="rounded" product={product} />);
+      expect(html).toContain(`fill="${colour}"`);
+      expect(html).not.toContain("#3c64dd");
+    },
+  );
 
   it("keeps the bulb's blue tile by default", () => {
     expect(renderToStaticMarkup(<AppIcon tile="rounded" />)).toContain("#3c64dd");
@@ -105,24 +105,22 @@ describe("AppIcon of a product", () => {
 });
 
 describe("ProductMark", () => {
-  it.each(["highknow", "tenure", "flywheel"] as const)(
-    "draws %s's tile and names it",
-    (product) => {
-      const html = renderToStaticMarkup(<ProductMark product={product} name="X" />);
-      expect(html).toContain(`data-product="${product}"`);
-      expect(html).toContain('role="img"');
-      expect(html).toContain('rx="200"');
-    },
-  );
+  it.each(["highknow", "flywheel"] as const)("draws %s's tile and names it", (product) => {
+    const html = renderToStaticMarkup(<ProductMark product={product} name="X" />);
+    expect(html).toContain(`data-product="${product}"`);
+    expect(html).toContain('role="img"');
+    expect(html).toContain('rx="200"');
+  });
 
   it("is decorative without a name", () => {
-    expect(renderToStaticMarkup(<ProductMark product="tenure" />)).toContain('aria-hidden="true"');
+    expect(renderToStaticMarkup(<ProductMark product="flywheel" />)).toContain(
+      'aria-hidden="true"',
+    );
   });
 });
 
 describe("ProductLockup", () => {
   it.each([
-    ["tenure", "Tenure"],
     ["flywheel", "Flywheel"],
     ["highknow", "HighKnow"],
   ] as const)("shows %s's mark, its name and a visible endorsement", (product, name) => {

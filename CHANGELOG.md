@@ -13,6 +13,10 @@ workspace. A release is the tag `design-vX.Y.Z` on the commit that carries its e
 
 ## Unreleased
 
+#### Removals
+
+- `Product`, `PRODUCT_COLOUR`, `ProductMark`, `ProductLockup` and `AppIcon` no longer take `"tenure"`, and its tile art is gone. Tenure is not offered any more.
+
 ## 0.5.0 — 2026-12-12
 
 #### Additions

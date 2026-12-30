@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type Product = "highknow" | "tenure" | "flywheel";
+export type Product = "highknow" | "flywheel";
 
 /**
  * Each product's tile colour (`hsl()` as the mark's source files write it). Product colours belong to
@@ -8,7 +8,6 @@ export type Product = "highknow" | "tenure" | "flywheel";
  */
 export const PRODUCT_COLOUR = {
   highknow: "hsl(225, 70%, 55%)",
-  tenure: "hsl(170, 78%, 32%)",
   flywheel: "hsl(258, 62%, 56%)",
 } as const satisfies Record<Product, string>;
 
@@ -44,39 +43,7 @@ const FLYWHEEL_GLYPH = (
   </>
 );
 
-const TENURE_GLYPH = (
-  <>
-    <g fill="none" stroke="white" strokeLinecap="round" strokeLinejoin="round">
-      <g strokeWidth={24}>
-        <path d="M214 458 V566" />
-        <path d="M272 380 V644" />
-        <path d="M330 334 V690" />
-        <path d="M388 416 V608" />
-        <path d="M388 512 H500" />
-        <path d="M500 356 L500 512" />
-        <path d="M500 512 L500 668" />
-        <path d="M636 318 L636 512" />
-        <path d="M636 512 L636 706" />
-        <path d="M500 512 L636 512" />
-        <path d="M636 512 L794 380" />
-        <path d="M636 512 L794 644" />
-      </g>
-    </g>
-    <g fill={PRODUCT_COLOUR.tenure} stroke="white" strokeWidth={24}>
-      <circle cx="500" cy="356" r="30" />
-      <circle cx="500" cy="668" r="30" />
-      <circle cx="500" cy="512" r="34" />
-      <circle cx="636" cy="318" r="30" />
-      <circle cx="636" cy="706" r="30" />
-      <circle cx="636" cy="512" r="40" />
-      <circle cx="794" cy="380" r="30" />
-      <circle cx="794" cy="644" r="30" />
-    </g>
-  </>
-);
-
 /** The art drawn over a product's tile, in the mark's 1024 px box. HighKnow's bulb is `MarkGlyph`. */
 export const PRODUCT_ART: Record<Exclude<Product, "highknow">, ReactNode> = {
   flywheel: FLYWHEEL_GLYPH,
-  tenure: TENURE_GLYPH,
 };
