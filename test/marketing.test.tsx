@@ -28,7 +28,7 @@ function Header() {
           <Wordmark />
         </a>
       }
-      nav={<a href="/tenure">Tenure</a>}
+      nav={<a href="/acme">Acme</a>}
       actions={<a href="/sign-in">Sign in</a>}
     />
   );
@@ -52,7 +52,7 @@ describe("SiteHeader", () => {
   it("works fully with no JavaScript: rendered on the server, it is the open header", () => {
     const html = renderToStaticMarkup(<Header />);
     expect(html).toContain('data-condensed="false"');
-    expect(html).toContain('href="/tenure"');
+    expect(html).toContain('href="/acme"');
     expect(html).toContain('href="/sign-in"');
   });
 
@@ -84,7 +84,7 @@ describe("Hero", () => {
           <HeroIndex
             label="The path"
             items={[
-              { scope: "In the room", name: "Tenure", href: "/tenure" },
+              { scope: "In the room", name: "Acme", href: "/acme" },
               { scope: "On the roadmap", name: "Flywheel", href: "/flywheel" },
             ]}
           />
@@ -134,12 +134,12 @@ describe("Section, FeatureGrid and CallToAction", () => {
   it("is a heading, a line and its actions", () => {
     render(
       <CallToAction
-        title="Try Tenure"
+        title="Try Acme"
         body="Free for a month."
         actions={<a href="/download">Download</a>}
       />,
     );
-    expect(screen.getByRole("heading", { name: "Try Tenure" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Try Acme" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Download" })).toBeInTheDocument();
   });
 });

@@ -1,7 +1,7 @@
 /**
  * The app frame as parts, not a fixed shell: the sidebar frame, the top bar (title,
- * count, one primary action) and the page body (width and rhythm). Tenure composes its sidebar app
- * from all three; Flywheel takes the top bar and the page body and keeps its andon strip.
+ * count, one primary action) and the page body (width and rhythm). A sidebar app composes
+ * all three; Flywheel takes the top bar and the page body and keeps its andon strip.
  */
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -21,7 +21,7 @@ import {
 function Frame({ storageKey }: { readonly storageKey?: string }) {
   return (
     <SidebarFrame
-      brand={<span>Tenure</span>}
+      brand={<span>Acme</span>}
       storageKey={storageKey}
       nav={
         <NavGroup label="Knowledge">
@@ -48,7 +48,7 @@ describe("SidebarFrame, NavGroup and NavItem", () => {
   it("is a navigation landmark with the brand, the groups and the foot", () => {
     render(<Frame />);
     const nav = screen.getByRole("navigation", { name: "Primary" });
-    expect(nav).toHaveTextContent("Tenure");
+    expect(nav).toHaveTextContent("Acme");
     expect(nav).toHaveTextContent("Knowledge");
     expect(nav).toHaveTextContent("Account");
   });

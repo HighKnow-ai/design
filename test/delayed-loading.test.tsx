@@ -76,7 +76,7 @@ describe("useDelayedLoading", () => {
     expect(LOADING_MIN_VISIBLE_MS).toBe(350);
   });
 
-  // THE HOLD HAS A FLOOR, AND IT IS NOT A TASTE: Tenure's opening check calls
+  // THE HOLD HAS A FLOOR, AND IT IS NOT A TASTE: a product's opening check calls
   // anything on screen for under 300 ms a flash, and a skeleton is drawn a frame or two after the
   // timer that shows it fires. A hold of 300 ms or less would fail that check by construction.
   it("holds the skeleton past the 300 ms flash floor, with three frames to spare", () => {
@@ -385,7 +385,7 @@ describe("<Delayed>", () => {
     expect(container.querySelector("[data-loading-phase='ready']")?.className).toMatch(/fade-in/);
   });
 
-  // A PRODUCT MAY REPLACE THE BASE'S FADE (Tenure's rows rise in turn instead), and it needs
+  // A PRODUCT MAY REPLACE THE BASE'S FADE (a product's rows rise in turn instead), and it needs
   // a stable hook to do that on, not the fade's utility class names.
   it("marks content that replaced a skeleton as a hand-over, and only that content", () => {
     const { rerender, container } = render(<Region pending />);
@@ -457,7 +457,7 @@ describe("<Delayed>", () => {
 });
 
 /**
- * LANDED CONTENT IS MOUNTED ONCE (tenure-v0.3.18's hosted run). The 150 ms timer used to be
+ * LANDED CONTENT IS MOUNTED ONCE (a hosted run). The 150 ms timer used to be
  * cleared in a passive effect, which React runs in a task AFTER the commit that draws the
  * content. On a loaded machine that commit crosses 150 ms, the timer fires in the gap, raises the
  * skeleton over content already on screen and, 350 ms later, mounts the content a second time: a

@@ -63,7 +63,7 @@ const FROM_THE_PACKAGE = [
   ".h-8\\.5", // button.tsx: the 34 px control height
   ".bg-running-muted", // badge.tsx: the running tone, a base role
   ".text-section", // card.tsx: a step of the base's type scale
-  ".bg-border\\/55", // skeleton.tsx: Tenure's quieter skeleton
+  ".bg-border\\/55", // skeleton.tsx: the quieter skeleton
 ];
 
 describe("@source inside the package", () => {

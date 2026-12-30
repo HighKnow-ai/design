@@ -1,5 +1,5 @@
 /**
- * `tokens.json` IS `theme.css`, WRITTEN OUT, for a consumer that is not Tailwind: Tenure's email
+ * `tokens.json` IS `theme.css`, WRITTEN OUT, for a consumer that is not Tailwind: an email
  * signature renderer reads its colours from it, which dissolves Flywheel's vendored
  * `highknow-tokens.json` loop. It is never edited by hand. When the theme changes, this test fails
  * until the file is regenerated with `pnpm --filter @highknow/design exec vitest run -u`, so the

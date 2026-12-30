@@ -1,6 +1,6 @@
 /**
  * The base's values, held to the decisions that set them and to the contrast floors
- * the products already enforced (Tenure's `contrast.test.ts`, Flywheel's `theme/__tests__`).
+ * the products already enforced (Flywheel's `theme/__tests__`).
  * Expected values are the decisions' own numbers, written out, never read back from the CSS.
  */
 import { describe, expect, it } from "vitest";
@@ -17,7 +17,7 @@ describe("the base's values", () => {
     expect(tokens.color.dark.ring).toBe("#7d99ff");
   });
 
-  it("carries Tenure's --running-muted-foreground and none of Flywheel's own roles", () => {
+  it("carries --running-muted-foreground and none of Flywheel's own roles", () => {
     expect(tokens.color.light["running-muted-foreground"]).toBe("#43506f");
     expect(tokens.color.dark["running-muted-foreground"]).toBe("#a9b4d6");
     for (const role of ["attention", "strip", "lamp", "diff-insert", "chart-1", "recording"]) {
@@ -88,7 +88,7 @@ describe("the base's values", () => {
       "duration-state": "160ms",
       "duration-overlay": "260ms",
       "duration-overlay-exit": "180ms",
-      // A wait that repeats: Tenure's opening mark, 8 x overlay.
+      // A wait that repeats: an opening mark, 8 x overlay.
       "duration-breath": "2080ms",
     });
     for (const scheme of schemes) {

@@ -7,15 +7,14 @@
  *   @import "@highknow/design/fonts.css";
  *   ...then the product's own roles, in its own `@theme inline`, after these imports.
  *
- * THE BASE IS FLYWHEEL'S `globals.css` AS IT STOOD ON 2026-10-26, which decision 212 had already
- * copied into Tenure's preset value for value. The pinned primary `#3c64dd` (hsl(225, 70%, 55%))
+ * THE BASE IS FLYWHEEL'S `globals.css` AS IT STOOD ON 2026-10-26. The pinned primary `#3c64dd` (hsl(225, 70%, 55%))
  * is `--primary` in BOTH schemes; `#7d99ff` is its dark lift for `--running` and `--ring`.
  * Taken as it stands, with these changes, each from a resolved ticket:
  *   - Flywheel's own roles are NOT here: `attention`, `strip`, `lamp`, the diff tints, the chart
  *     greys and `--duration-lamp` stay Flywheel's. So do its `--space-*` and radius aliases
  *     (the utilities are the spacing scale; `sm`/`md`/`lg`/`xl` are the radii).
- *   - Tenure's `--running-muted-foreground` joins: secondary text on the brand wash.
- *   - `--font-heading` is defined, as the UI face (a defect: Tenure's Card, Dialog, Sheet
+ *   - `--running-muted-foreground` joins: secondary text on the brand wash.
+ *   - `--font-heading` is defined, as the UI face (a defect: Card, Dialog, Sheet
  *     and AlertDialog said `font-heading` and nothing defined it).
  *   - A third shadow, `--shadow-showcase`, display-only, in the shadows' own `rgb(15 20 30)` (the
  *     audit's H1), so a product shot on a page stops hand-picking one.
@@ -32,7 +31,7 @@
  * `body` background would paint its transparent window (`test/overlay.test.ts`).
  *
  * DARK IS THE `.dark` CLASS on <html>, set before first paint from `prefers-color-scheme` by the
- * surface (as Tenure's `theme-init.js` and Flywheel's `colorScheme.ts` do). It is a class and not
+ * surface (as Flywheel's `colorScheme.ts` does). It is a class and not
  * a media query because the components' `dark:` utilities key on it, and because a surface that
  * must never go dark (the overlay) simply never sets it.
  */
@@ -107,7 +106,7 @@
        state         160ms  a value changing in place
        overlay       260ms  an overlay arriving or a disclosure opening
        overlay-exit  180ms  the same leaving: exits are faster than entrances
-       breath       2080ms  one cycle of a wait that repeats: Tenure's opening mark, 8 x
+       breath       2080ms  one cycle of a wait that repeats: an opening mark, 8 x
                             overlay, slow enough to read as calm and not as busy */
   --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
   --ease: var(--ease-out-quint);

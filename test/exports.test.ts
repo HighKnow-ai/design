@@ -71,7 +71,7 @@ describe("the entries", () => {
     expect(marketing).toHaveProperty("SiteHeader");
   });
 
-  it("exports all 38 primitives with Tenure's Skeleton and Sidebar", async () => {
+  it("exports all 38 primitives with the Skeleton and Sidebar", async () => {
     const root = await import("../src/index.js");
     for (const name of [
       "AlertDialog",

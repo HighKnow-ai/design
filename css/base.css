@@ -1,6 +1,6 @@
 /*
  * @highknow/design: the app-level base styles, after `theme.css`. Flywheel's `globals.css` base
- * layer, disclosure motion and reduced-motion block, as Tenure's `app.css` already carried them.
+ * layer, disclosure motion and reduced-motion block.
  *
  * ═══════════════════════════════════════════════════════════════════════════════════════
  * NOT IN `theme.css`, BECAUSE THE OVERLAY IMPORTS `theme.css` AND NEVER THIS. The

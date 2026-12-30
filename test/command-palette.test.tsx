@@ -24,7 +24,7 @@ function Harness({ groups }: { readonly groups: readonly CommandPaletteGroup[] }
         open={open}
         onOpenChange={setOpen}
         groups={groups}
-        title="Search Tenure"
+        title="Search Acme"
         description="Find a place."
         placeholder="Find a place"
         emptyLabel="Nothing matches."
@@ -68,7 +68,7 @@ describe("the command palette", () => {
     const before = screen.getByRole("button", { name: "Before" });
     before.focus();
     await userEvent.keyboard(keys);
-    expect(screen.getByRole("dialog", { name: "Search Tenure" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Search Acme" })).toBeInTheDocument();
     expect(screen.getByRole("combobox")).toHaveFocus();
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
